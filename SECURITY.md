@@ -17,3 +17,10 @@ A maintainer must configure and verify the reporting channel before public relea
 
 Argument binding rejects Unicode surrogate code points in strings and object keys.
 Use a strict Unicode-aware parser and execute the exact validated arguments.
+
+
+## Confidential reporting
+
+Report vulnerabilities privately to worldwaytravelsgroup@gmail.com.
+Do not disclose vulnerabilities through public issues.
+GitHub private vulnerability reporting may also be used when enabled for this repository.
