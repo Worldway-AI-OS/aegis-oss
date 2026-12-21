@@ -14,3 +14,6 @@ prompt injection, denial of service and side effects after authorization.
 After publication, use the repository's private vulnerability reporting mechanism if
 available. Do not post credentials, customer data or exploitable details in public issues.
 A maintainer must configure and verify the reporting channel before public release.
+
+Argument binding rejects Unicode surrogate code points in strings and object keys.
+Use a strict Unicode-aware parser and execute the exact validated arguments.

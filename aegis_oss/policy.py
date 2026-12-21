@@ -50,6 +50,8 @@ def _bounded_json_size(value: Any, budget: int, depth: int = 0) -> int:
         size = 2
         for char in value:
             code = ord(char)
+            if 0xD800 <= code <= 0xDFFF:
+                raise ValueError('surrogate code points are not supported')
             if char in ('"', '\\') or code in (8, 9, 10, 12, 13):
                 size += 2
             elif code < 32 or 127 <= code <= 65535:

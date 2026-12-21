@@ -7,3 +7,7 @@
 - No declared third-party runtime dependencies.
 - External security and license scanners, exact-commit hosted CI, independent review and public release are not completed.
 - This is a recovery candidate, not a claim to reproduce any other successor commit. Reconcile any newer candidate before publication.
+
+Successor: reject Unicode surrogate code points; original 37-test baseline retained
+with the Unicode fixture adjusted to the documented scalar-only contract. Three
+additional regression tests cover keys, values and approval substitution.

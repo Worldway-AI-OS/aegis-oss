@@ -34,7 +34,9 @@ from the model. Enforce single-use approvals atomically at the execution boundar
 execute only the exact checked arguments, and revalidate authorization when necessary.
 Use request size limits before parsing, strict JSON parsing (reject duplicate keys),
 rate limits and protected audit logs. The evaluator preflights a 64 KiB canonical argument limit before whole-object serialization; this is not a substitute for host request-size limits. Floats are intentionally unsupported in arguments;
-use schema-validated decimal strings for precision-sensitive values. See SECURITY.md.
+use schema-validated decimal strings for precision-sensitive values. Strings and keys
+must contain Unicode scalar values only: surrogate code points are rejected to
+prevent ambiguous canonical argument digests. See SECURITY.md.
 
 ## Project status
 

@@ -94,7 +94,7 @@ class PolicyTests(unittest.TestCase):
                 argument_digest({'v': value})
 
     def test_escaped_unicode_canonical_digest(self):
-        value = {'key': ['\x00', '\x7f', 'é', '😀', '\ud800', '\n', '\t', '"', '\\', -123, True, None]}
+        value = {'key': ['\x00', '\x7f', 'é', '😀', '\n', '\t', '"', '\\', -123, True, None]}
         expected = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('ascii')
         self.assertEqual(argument_digest(value), hashlib.sha256(expected).hexdigest())
 
@@ -112,5 +112,23 @@ class PolicyTests(unittest.TestCase):
         with patch('aegis_oss.policy.json.dumps', side_effect=AssertionError('serializer reached')):
             with self.assertRaises(ValueError):
                 argument_digest({'v': 1 << 300000})
+
+    def test_surrogate_pair_rejected(self):
+        with self.assertRaises(ValueError):
+            argument_digest({'v': '\ud83d\ude00'})
+        self.assertEqual(len(argument_digest({'v': '\U0001f600'})), 64)
+
+    def test_lone_surrogate_keys_and_values_rejected(self):
+        for arguments in ({'\ud800': 1}, {'v': '\udfff'}, {'nested': [{'\ud800': None}]}):
+            with self.subTest(arguments=repr(arguments)):
+                with self.assertRaises(ValueError):
+                    argument_digest(arguments)
+
+    def test_surrogate_cannot_reuse_scalar_approval(self):
+        self.r['arguments'] = {'v': '\U0001f600'}
+        self.a['arguments_sha256'] = argument_digest(self.r['arguments'])
+        self.assertTrue(self.run_check(self.a).allowed)
+        self.r['arguments'] = {'v': '\ud83d\ude00'}
+        self.assertFalse(self.run_check(self.a).allowed)
 
 if __name__ == '__main__': unittest.main()
